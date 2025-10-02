@@ -1,0 +1,65 @@
+JWT_SECRET=this_is_a_very_long_and_secret_string_for_my_app
+
+---
+
+### **Step 2: Create the User Controller**
+
+This file contains all the functions that perform the logic for user authentication and profile management.
+
+Here is the `userController.js` file.
+
+
+http://googleusercontent.com/immersive_entry_chip/1
+
+---
+
+### **Step 3: Create the Pet Controller**
+
+This controller handles all CRUD operations for pets. Notice how every function uses `req.user.id` to ensure that users can only affect their own pets.
+
+Here is the `petController.js` file.
+
+
+http://googleusercontent.com/immersive_entry_chip/2
+
+---
+
+### **Step 4: Create the Route Files**
+
+Now we define the API endpoints and link them to our controller functions.
+
+**User Routes (`userRoutes.js`)**
+
+
+http://googleusercontent.com/immersive_entry_chip/3
+
+**Pet Routes (`petRoutes.js`)**
+
+Notice how we can apply the `protect` middleware to the entire router, so every pet-related action requires authentication.
+
+
+http://googleusercontent.com/immersive_entry_chip/4
+
+---
+
+### **Step 5: Connect Routes to `server.js`**
+
+Finally, open your main `server.js` file and add the following lines to tell your Express app to use these new route files. Add them near the end, before you start the server.
+
+
+http://googleusercontent.com/immersive_entry_chip/5
+
+### **Summary**
+
+You have now built a complete, secure, and robust API for user and pet management.
+
+* **Public Endpoints:**
+    * `POST /api/users/register`
+    * `POST /api/users/login`
+* **Protected Endpoints (require a "Bearer <token>" header):**
+    * `GET /api/users/profile` (Gets your own profile)
+    * `PUT /api/users/profile` (Updates your own profile)
+    * `POST /api/pets` (Adds a new pet for you)
+    * `GET /api/pets` (Gets all of your pets)
+    * `PUT /api/pets/:id` (Updates one of your pets)
+    * `DELETE /api/pets/:id` (Deletes one of your pets)
